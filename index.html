@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JABNIDZE STUDIO — ვებ-გვერდები და მოკლე ვიდეოები (ქობულეთი • ბათუმი • თბილისი)</title>
+  <meta name="description" content="JABNIDZE STUDIO — მობილურზე მორგებული ლენდინგ-გვერდები და მოკლე ვერტიკალური ვიდეოები სასტუმროებისთვის, კლინიკებისა და კაფეებისთვის. სადემონსტრაციო კონცეპტები და საპილოტე პირობები." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #07090f;
+      --surface: #0e1320;
+      --surface-2: #141b2e;
+      --text: #f3f6fc;
+      --muted: #9aa7c2;
+      --accent: #4f8cff;
+      --accent-2: #18d2b0;
+      --border: rgba(255, 255, 255, 0.1);
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Noto Sans Georgian", "Inter", system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at 15% 10%, rgba(79, 140, 255, 0.16), transparent 40%),
+                  radial-gradient(circle at 85% 20%, rgba(24, 210, 176, 0.12), transparent 38%),
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+    header {
+      position: sticky; top: 0; z-index: 20;
+      backdrop-filter: blur(14px);
+      background: rgba(7, 9, 15, 0.78);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 68px; gap: 16px;
+    }
+    .brand {
+      font-weight: 800; letter-spacing: 0.06em; font-size: 1rem;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .dot {
+      width: 10px; height: 10px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    }
+    .nav-links { display: flex; gap: 20px; font-size: 0.92rem; color: var(--muted); }
+    .nav-links a:hover { color: var(--text); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 12px 20px; border-radius: 12px; font-weight: 600; font-size: 0.95rem;
+      border: 1px solid transparent; cursor: pointer; transition: 0.2s ease;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #3468e6);
+      color: #fff;
+    }
+    .btn-primary:hover { transform: translateY(-1px); filter: brightness(1.08); }
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.04);
+      border-color: var(--border); color: var(--text);
+    }
+    .btn-ghost:hover { background: rgba(255, 255, 255, 0.09); }
+    .hero { padding: 72px 0 48px; }
+    .badge {
+      display: inline-block; padding: 6px 12px; border-radius: 999px;
+      background: rgba(79, 140, 255, 0.14); border: 1px solid rgba(79, 140, 255, 0.35);
+      color: #bcd3ff; font-size: 0.85rem; margin-bottom: 18px;
+    }
+    h1 {
+      font-size: clamp(2rem, 4.8vw, 3.35rem);
+      line-height: 1.18; font-weight: 800; max-width: 19ch; margin-bottom: 18px;
+    }
+    .hero p { color: var(--muted); max-width: 60ch; font-size: 1.05rem; margin-bottom: 28px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .stats {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px; margin-top: 44px;
+    }
+    .card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+      border: 1px solid var(--border); border-radius: var(--radius); padding: 22px;
+    }
+    .stat-num { font-size: 1.35rem; font-weight: 800; color: var(--accent-2); }
+    .stat-label { color: var(--muted); font-size: 0.9rem; margin-top: 4px; }
+    section { padding: 64px 0; }
+    .section-head { margin-bottom: 28px; }
+    h2 { font-size: clamp(1.5rem, 3vw, 2.2rem); margin-bottom: 8px; }
+    .section-head p { color: var(--muted); max-width: 62ch; }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+    .chip {
+      padding: 8px 14px; border-radius: 999px; font-size: 0.88rem;
+      background: var(--surface); border: 1px solid var(--border); color: var(--muted);
+      cursor: pointer;
+    }
+    .chip.active, .chip:hover { color: #fff; border-color: var(--accent); background: rgba(79,140,255,0.18); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+    .tag {
+      display: inline-block; font-size: 0.78rem; padding: 4px 10px; border-radius: 999px;
+      background: rgba(24, 210, 176, 0.14); color: #8af3de; margin-bottom: 12px;
+    }
+    .card h3 { font-size: 1.15rem; margin-bottom: 8px; }
+    .card p { color: var(--muted); font-size: 0.94rem; }
+    .price { font-size: 1.65rem; font-weight: 800; margin: 14px 0 10px; }
+    .list { list-style: none; margin: 12px 0 20px; display: grid; gap: 8px; color: var(--muted); font-size: 0.93rem; }
+    .list li::before { content: "✓ "; color: var(--accent-2); font-weight: 700; }
+    form { display: grid; gap: 14px; max-width: 620px; }
+    input, textarea, select {
+      width: 100%; padding: 13px 15px; border-radius: 12px;
+      background: var(--surface); border: 1px solid var(--border); color: var(--text);
+      font-family: inherit; font-size: 0.95rem;
+    }
+    input:focus, textarea:focus, select:focus { outline: none; border-color: var(--accent); }
+    .msg {
+      display: none; padding: 14px 16px; border-radius: 12px;
+      background: rgba(24, 210, 176, 0.14); border: 1px solid rgba(24, 210, 176, 0.4);
+      color: #c8fff2; font-size: 0.94rem;
+    }
+    footer {
+      border-top: 1px solid var(--border); padding: 28px 0; color: var(--muted); font-size: 0.9rem;
+    }
+    @media (max-width: 720px) {
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#top"><span class="dot"></span> JABNIDZE STUDIO</a>
+      <nav class="nav-links">
+        <a href="#concepts">კონცეპტები</a>
+        <a href="#packages">პაკეტები</a>
+        <a href="#audit">უფასო აუდიტი</a>
+      </nav>
+      <a class="btn btn-primary" href="#audit">60-წამიანი აუდიტი</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <span class="badge">ქობულეთი • ბათუმი • თბილისი • საპილოტე პირობები</span>
+        <h1>მეტი ჯავშანი და კლიენტი — მოკლე ვიდეოებითა და სწრაფი ვებ-გვერდებით</h1>
+        <p>
+          ვეხმარებით სასტუმროებს, გესტჰაუსებს, კლინიკებსა და კაფეებს მობილურზე მორგებული ლენდინგ-გვერდებისა
+          და 9:16 Reels / TikTok კონცეპტების გაშვებაში. ქვემოთ წარმოდგენილია სადემონსტრაციო კონცეპტები (Spec Work).
+        </p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#audit">მოითხოვე უფასო აუდიტი</a>
+          <a class="btn btn-ghost" href="#concepts">კონცეპტების ნახვა</a>
+        </div>
+
+        <div class="stats">
+          <div class="card">
+            <div class="stat-num">5–7 დღე</div>
+            <div class="stat-label">სასტარტო პაკეტის მიწოდების ვადა</div>
+          </div>
+          <div class="card">
+            <div class="stat-num">Spec Work</div>
+            <div class="stat-label">გამჭვირვალე სადემონსტრაციო ქეისები</div>
+          </div>
+          <div class="card">
+            <div class="stat-num">9:16 + Web</div>
+            <div class="stat-label">ვერტიკალური ვიდეო და სწრაფი გვერდი</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="concepts">
+      <div class="container">
+        <div class="section-head">
+          <h2>სადემონსტრაციო კონცეპტები</h2>
+          <p>ყველა ქვემოთ მოყვანილი მაგალითი არის საჩვენებელი სტრუქტურა (კონცეპტი), რომელიც ადაპტირდება თქვენი ბიზნესის რეალურ ფოტო-ვიდეო მასალაზე.</p>
+        </div>
+
+        <div class="filters" role="tablist" aria-label="კატეგორიის ფილტრი">
+          <button class="chip active" data-filter="all">ყველა</button>
+          <button class="chip" data-filter="hotel">სასტუმროები</button>
+          <button class="chip" data-filter="clinic">კლინიკები</button>
+          <button class="chip" data-filter="cafe">კაფეები</button>
+        </div>
+
+        <div class="grid" id="conceptGrid">
+          <article class="card concept" data-cat="hotel">
+            <span class="tag">კონცეპტი • სასტუმრო</span>
+            <h3>ქობულეთის სანაპირო გესტჰაუსი</h3>
+            <p>პირველი 2 წამის ხედის კადრი, მარტივი WhatsApp/Booking ღილაკი და სწრაფი მობილური ფასების ბლოკი.</p>
+          </article>
+          <article class="card concept" data-cat="clinic">
+            <span class="tag">კონცეპტი • კლინიკა</span>
+            <h3>სტომატოლოგიური კაბინეტი</h3>
+            <p>30-წამიანი მით-ბასთერი (პროცედურის კომფორტი) + ჩაწერის ფორმა ზედმეტი ველების გარეშე.</p>
+          </article>
+          <article class="card concept" data-cat="cafe">
+            <span class="tag">კონცეპტი • კაფე</span>
+            <h3>დილის ყავა და ლოკაცია</h3>
+            <p>მაკრო-კადრების რიტმი, Google Maps-ის პირდაპირი ბმული და QR-მენიუს სტრუქტურა.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="packages">
+      <div class="container">
+        <div class="section-head">
+          <h2>პაკეტები</h2>
+          <p>ფიქსირებული ჩარჩო — პირველი კლიენტებისთვის მოქმედებს საპილოტე პირობები რევიუს სანაცვლოდ.</p>
+        </div>
+        <div class="grid">
+          <div class="card">
+            <span class="tag">სტარტი</span>
+            <h3>Landing + 3 Reels</h3>
+            <div class="price">350 – 450 ₾</div>
+            <p>იდეალურია სეზონისთვის მოსამზადებლად ან ახალი შეთავაზების გასაშვებად.</p>
+            <ul class="list">
+              <li>1 მობილურზე მორგებული ლენდინგ-გვერდი</li>
+              <li>3 მოკლე ვერტიკალური ვიდეო (სუბტიტრებით)</li>
+              <li>საბაზისო SEO/OG მეტა-თეგები</li>
+            </ul>
+            <a class="btn btn-primary" href="#audit">პაკეტის არჩევა</a>
+          </div>
+          <div class="card">
+            <span class="tag">ყოველთვიური</span>
+            <h3>Content &amp; Page Engine</h3>
+            <div class="price">450 – 650 ₾ / თვე</div>
+            <p>მუდმივი ყურადღებისა და გვერდის განახლებებისთვის.</p>
+            <ul class="list">
+              <li>თვეში 10–12 მოკლე ვიდეო სცენარი/მონტაჟი</li>
+              <li>ლენდინგის ტექსტებისა და CTA-ს განახლება</li>
+              <li>კვირის ანალიტიკის მოკლე შეჯამება</li>
+            </ul>
+            <a class="btn btn-ghost" href="#audit">დეტალების განხილვა</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="audit">
+      <div class="container">
+        <div class="section-head">
+          <h2>უფასო 60-წამიანი აუდიტი</h2>
+          <p>ჩაწერე ბიზნესის სახელი და Instagram/Maps/საიტის ბმული — მოგიმზადებ მოკლე გაუმჯობესების ჩამონათვალს.</p>
+        </div>
+        <form id="auditForm">
+          <input type="text" name="business" placeholder="ბიზნესის სახელი (მაგ., სასტუმრო მზის სხივი)" required />
+          <input type="text" name="contact" placeholder="კონტაქტი (WhatsApp / ტელეფონი / Instagram)" required />
+          <select name="goal">
+            <option value="starter">სასტარტო: ლენდინგი + 3 ვიდეო</option>
+            <option value="monthly">ყოველთვიური კონტენტი და განახლება</option>
+            <option value="audit">მხოლოდ აუდიტი და რეკომენდაციები</option>
+          </select>
+          <textarea name="notes" rows="4" placeholder="დაამატე ბმული ან მოკლე შენიშვნა..."></textarea>
+          <button class="btn btn-primary" type="submit">მოთხოვნის გაგზავნა</button>
+          <div class="msg" id="formMsg">მოთხოვნა მომზადდა! დააკოპირე ან გააგზავნე პირდაპირ WhatsApp/Messenger-ში.</div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © 2026 JABNIDZE STUDIO • გიგა ჯაბნიძე • ქობულეთი, საქართველო
+    </div>
+  </footer>
+
+  <script>
+    const chips = document.querySelectorAll('.chip');
+    const cards = document.querySelectorAll('.concept');
+    chips.forEach((chip) => {
+      chip.addEventListener('click', () => {
+        chips.forEach((c) => c.classList.remove('active'));
+        chip.classList.add('active');
+        const filter = chip.dataset.filter;
+        cards.forEach((card) => {
+          card.style.display = (filter === 'all' || card.dataset.cat === filter) ? '' : 'none';
+        });
+      });
+    });
+
+    const form = document.getElementById('auditForm');
+    const msg = document.getElementById('formMsg');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      msg.style.display = 'block';
+      form.reset();
+    });
+  </script>
+</body>
+</html>

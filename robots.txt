@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://jabnidzegiga.github.io/jabnidze-studio/sitemap.xml
